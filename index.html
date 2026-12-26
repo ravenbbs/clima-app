@@ -6,7 +6,13 @@
 
     <!--Meta tags  -->
     <title>Clima App</title>
-    <meta name="title" content="Clima App" />
+    <meta name="theme-color" content="#131214" />
+    <meta property="og:title" content="Clima App" />
+    <meta property="og:description" content="El tiempo, la calidad del aire y el pronóstico de cualquier ciudad." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://clima-app-proyect.vercel.app/" />
+    <meta property="og:image" content="https://clima-app-proyect.vercel.app/assets/images/captura.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
       content="Obtén el pronóstico del tiempo actual y futuro para cualquier ciudad del mundo."
@@ -31,7 +37,6 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
 
     <!-- JS link -->
-    <script type="module" src="./assets/js/app.js"></script>
     <script type="module" src="./assets/js/route.js"></script>
   </head>
   <body>
@@ -42,15 +47,16 @@
             src="./assets/images/logo.png"
             width="364"
             height="64"
-            alt="logo clima app"
+            alt="Clima App, ir al inicio"
           />
         </a>
 
         <div class="search-view" data-search-view>
           <div class="search-wrapper">
             <input
-              type="text"
+              type="search"
               name="search"
+              aria-label="Buscar ciudad"
               placeholder="Buscar ciudad..."
               autocomplete="off"
               class="search-field"
@@ -59,20 +65,20 @@
             <span class="m-icon leading-icon">search</span>
             <button
               class="icon-btn leading-icon has-state"
-              aria-label="close search"
+              aria-label="Cerrar el buscador"
               data-search-toggler
             >
               <span class="m-icon">arrow_back</span>
             </button>
           </div>
 
-          <div class="search-result" data-search-result></div>
+          <div class="search-result" data-search-result aria-live="polite"></div>
         </div>
 
         <div class="header-actions">
           <button
             class="icon-btn has-state"
-            aria-label="open search"
+            aria-label="Abrir el buscador"
             data-search-toggler
           >
             <span class="m-icon">search</span>
@@ -80,6 +86,7 @@
           <a
             href="#/current-location"
             class="btn-primary has-state"
+            aria-label="Ubicación actual"
             data-current-location-btn
           >
             <span class="m-icon">my_location</span>
@@ -95,7 +102,7 @@
           <!-- Clima actual -->
           <section
             class="section current-weather"
-            aria-label="current weather"
+            aria-label="El tiempo ahora"
             data-current-weather
           ></section>
 
@@ -119,12 +126,12 @@
           <!-- Pronostico Hora -->
           <section
             class="section hourly-forecast"
-            aria-label="hourly forecast"
+            aria-label="Pronóstico por horas"
             data-hourly-forecast
           ></section>
         </div>
 
-        <div class="loading" data-loading></div>
+        <div class="loading" data-loading role="status" aria-label="Cargando el tiempo"></div>
       </article>
     </main>
     <!-- Footer -->
@@ -133,16 +140,16 @@
         Copyright 2024 ravenbbs. Todos los derechos reservados.
       </p>
       <p class="body-3">
-        Powered by
+        Datos de
         <a
           href="https://openweathermap.org/"
-          title="Free OpenWeather Api"
+          title="API de OpenWeather"
           target="_blank"
           rel="noopener"
         >
           <img
             src="./assets/images/openweather.png"
-            alt="OpenWeather Logo"
+            alt="OpenWeather"
             width="150"
             height="30"
             loading="lazy"
@@ -153,10 +160,10 @@
 
     <!-- 404 section -->
     <section class="error-content" data-error-content>
-      <h2 class="heading">404</h2>
-      <p class="body-1">Pagina no encontrada!</p>
+      <h2 class="heading" data-error-title>404</h2>
+      <p class="body-1" data-error-text>Página no encontrada</p>
       <a href="#/weather?lat=-0.22985&lon=-78.52495" class="btn-primary">
-        <span class="span">Ir al Inicio</span>
+        <span class="span">Ir al inicio</span>
       </a>
     </section>
   </body>
