@@ -177,8 +177,9 @@ body {
   word-wrap: normal;
   direction: ltr;
   font-feature-settings: 'liga';
-  --webkit-font-feature-settings: 'liga';
-  --webkit-font-smoothing: antialiased height: 1em;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  height: 1em;
   width: 1em;
   overflow: hidden;
 }
@@ -533,8 +534,8 @@ article.container::before {
   margin-inline: auto;
 }
 
-.current-weather-card>.body-3 {
-  text-transform: capitalize;
+.current-weather-card>.body-3::first-letter {
+  text-transform: uppercase;
 }
 
 .current-weather-card .meta-list {
@@ -574,6 +575,13 @@ article.container::before {
 
 .forecast-card .icon-wrapper {
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.forecast-card .min-temp {
+  margin-inline-start: 4px;
+  color: var(--on-surface-variant-2);
+  font-size: 0.8em;
 }
 
 .forecast-card .label-1 {
@@ -796,11 +804,31 @@ article.container::before {
   z-index: 8;
 }
 
+.error-content .body-1 {
+  max-width: 32ch;
+  text-align: center;
+}
+
 .error-content .btn-primary {
   margin-block-start: 20px;
 }
 
 /* ----------------- Media queries ----------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in,
+  .has-state::before {
+    animation: none !important;
+  }
+
+  .search-view {
+    transition: none;
+  }
+}
 
 /* ---- 768px screen ---- */
 @media (min-width: 768px) {
